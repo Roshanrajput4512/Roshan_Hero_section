@@ -1,0 +1,204 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: #d1d5db;
+    /* Base gray background */
+    overflow-x: hidden;
+    color: #111;
+}
+
+/* Base sections configuration */
+.hero {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* Floating Impact Metrics */
+.stats-container {
+    position: absolute;
+    left: 65%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 1.5rem;
+    z-index: 10;
+}
+
+.top-stats {
+    top: 10%;
+}
+
+.bottom-stats {
+    top: 65%;
+    left: 60%;
+}
+
+.stats-box {
+    padding: 2rem 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    width: 250px;
+    /* Will be animated in via JS */
+    opacity: 0;
+    visibility: hidden;
+}
+
+.stat-1 {
+    background: #def740;
+    /* Lime green */
+    color: #111;
+}
+
+.stat-2 {
+    background: #333333;
+    /* Dark gray */
+    color: #fff;
+}
+
+.stat-2 p {
+    color: #ccc;
+}
+
+.stat-3 {
+    background: #7dd3fc;
+    /* Light blue */
+    color: #111;
+}
+
+.stat-4 {
+    background: #fb923c;
+    /* Orange */
+    color: #111;
+}
+
+.stats-box h2 {
+    font-size: 3rem;
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+    letter-spacing: -1px;
+}
+
+.stats-box p {
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+/* Horizontal Track Container */
+.track-wrapper {
+    position: relative;
+    width: 100%;
+    margin-top: 5vh;
+}
+
+.track {
+    position: relative;
+    width: 100%;
+    height: 38vh;
+    /* Tall enough to fit the huge letters securely */
+    background: #1f1f1f;
+    /* Dark background base */
+    display: flex;
+    align-items: center;
+    box-shadow: 0 10px 50px rgba(0, 0, 0, 0.2);
+}
+
+/* The dark background side */
+.track-dark {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+}
+
+/* The vibrant green overlay side */
+.track-green {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 15vw;
+    /* Initial position, matching the car's initial placement */
+    height: 100%;
+    background: #4ade80;
+    /* Core vivid green */
+    border-right: 2px solid rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    z-index: 2;
+}
+
+/* Shared inner track that we translate independently */
+.track-inner {
+    width: 250vw;
+    /* Lots of room to scroll text left while scrolling down */
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding-left: 5vw;
+}
+
+/* The massive typography */
+.hero-text {
+    font-size: 16vw;
+    /* Extremely large, premium feel */
+    font-weight: 900;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+    text-transform: uppercase;
+    line-height: 1;
+}
+
+/* Text on Dark Background */
+.track-dark .hero-text {
+    /* Slight glow/emboss on the dark letters for extremely premium feel */
+    color: #272727;
+    text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.02);
+}
+
+/* Text on Green Background */
+.track-green .hero-text {
+    color: #111;
+}
+
+/* 3D Car Element */
+.car-container {
+    position: absolute;
+    top: 50%;
+    /* Left is manipulated via JS, translate places origin at center of the car */
+    transform: translate(-50%, -50%);
+    width: 35vw;
+    min-width: 350px;
+    max-width: 700px;
+    z-index: 5;
+    /* Will be animated initially via JS */
+    opacity: 0;
+}
+
+.car-container img {
+    width: 100%;
+    height: auto;
+    display: block;
+    /* Beautiful drop shadow beneath the SVG for depth */
+    filter: drop-shadow(-20px 20px 20px rgba(0, 0, 0, 0.6));
+}
+
+#netby {
+    position: absolute;
+    top: 100%;
+    right: 10%;
+}
